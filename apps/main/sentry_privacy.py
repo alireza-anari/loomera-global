@@ -2,6 +2,8 @@ import re
 from collections.abc import Mapping
 from typing import Any
 
+from loomera.logging_utils import INTERNATIONAL_PHONE_RE, REDACTED_PHONE
+
 REDACTED = "[REDACTED]"
 
 _SAFE_REQUEST_HEADERS = {
@@ -80,6 +82,7 @@ def _is_sensitive_key(key: Any) -> bool:
 
 def _scrub_text(value: str) -> str:
     value = _EMAIL_RE.sub("[REDACTED_EMAIL]", value)
+    value = INTERNATIONAL_PHONE_RE.sub(REDACTED_PHONE, value)
     value = _IR_PHONE_RE.sub("[REDACTED_PHONE]", value)
 
     value = _SENSITIVE_ASSIGNMENT_RE.sub(

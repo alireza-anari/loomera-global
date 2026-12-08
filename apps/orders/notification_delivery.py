@@ -13,6 +13,7 @@ from django.utils import timezone
 
 from loomera.branding.config import get_deployment_brand_config
 from loomera.logging_utils import mask_email, mask_mobile
+from apps.accounts.services.phone_auth import smsir_destination
 
 from apps.notifications.smsir_transactional import (
     send_smsir_transactional,
@@ -231,6 +232,9 @@ def _get_smsir_api_key() -> str:
 
 
 def _send_smsir_bulk(*, mobile: str, message: str) -> DeliveryResult:
+    mobile = smsir_destination(mobile)
+    if not mobile:
+        return DeliveryResult("pending_setup", {"reason": "unsupported_sms_destination"})
     if not getattr(
         settings,
         "SMSIR_BULK_NOTIFICATIONS_ENABLED",
@@ -365,12 +369,19 @@ def deliver_sms_notification(
         )
 
     user = _target_user(notification)
-    mobile = normalize_mobile(getattr(user, "mobile_number", ""))
+    raw_mobile = getattr(user, "mobile_number", "")
 
-    if not mobile:
+    if not raw_mobile:
         return _save_delivery_result(
             notification,
             DeliveryResult("pending_setup", {"reason": "missing_mobile"}),
+        )
+
+    mobile = smsir_destination(raw_mobile)
+    if not mobile:
+        return _save_delivery_result(
+            notification,
+            DeliveryResult("pending_setup", {"reason": "unsupported_sms_destination"}),
         )
 
     provider = (

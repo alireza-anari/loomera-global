@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "phase": "7",
+  "issue": 165,
+  "baseline_main_sha": "392546a346856b247be84203f17110a523618d24",
+  "evidence": {
+    "A": {
+      "pr": 166,
+      "pr_ci": 45944284089,
+      "main_ci": 45945058704,
+      "result": "ALL_FOUR_SUCCESS"
+    },
+    "B": {
+      "pr": 167,
+      "pr_ci": 45947307932,
+      "main_ci": 45949797056,
+      "result": "ALL_FOUR_SUCCESS"
+    },
+    "C": {
+      "status": "CANDIDATE_CI_REQUIRED"
+    }
+  },
+  "development_exit": "CONDITIONAL_ON_C_EXACT_HEAD_AND_POSTMERGE_CI_AND_REVIEW",
+  "criteria": {
+    "canonical_storage": "INSTALLED_GENERATED_UNIQUE_E164_COMPATIBLE",
+    "legacy_iran_continuity": "CONTROLLED_FIXTURE_CI_PASS_A_B_ROLE_TEST_PENDING_C",
+    "collision": "SYNTHETIC_MIGRATION_AND_DATABASE_UNIQUENESS_PASS_REAL_DATA_NOT_APPROVED",
+    "otp": "LEGACY_NAMESPACES_PRESERVED_FOREIGN_SMS_DENIED_C_VALIDATION_PENDING",
+    "international_password": "CONTROLLED_OPERATOR_CUSTOMER_DEFAULT_OFF",
+    "notifications": "IR_ONLY_PROVIDER_ADMISSION_C_VALIDATION_PENDING",
+    "log_privacy": "EXPLICIT_INTERNATIONAL_TEXT_REDACTION_C_VALIDATION_PENDING"
+  },
+  "gates": {
+    "production_migration": false,
+    "owner_approved_collision_snapshot": false,
+    "verified_ownership_process": false,
+    "foreign_public_signup": false,
+    "foreign_sms_recovery": false,
+    "foreign_sms_provider_acceptance": false,
+    "foreign_professional_onboarding": false,
+    "operational_ingress_acl_and_secret_acceptance": false,
+    "manual_accessibility_and_e2e": false,
+    "phase5_phase6_real_data_acceptance": false,
+    "production_deployment": false
+  },
+  "next_development_phase": "8_AFTER_C_VALIDATED",
+  "release_gate": "BLOCKED"
+}

@@ -785,6 +785,10 @@ jobs:
         run: |
           python manage.py test apps.salons.test_phase5_postgis_migration --failfast --noinput
 
+      - name: Phase 7 exit C SMS provider boundary, log privacy and role integration
+        run: |
+          python manage.py test apps.accounts.test_phase7_exit_c apps.notifications.test_smsir_transactional_templates apps.main.test_sentry_privacy --failfast --noinput
+
       - name: Phase 7 exit B canonical password identity and SMS admission
         run: |
           python manage.py test apps.accounts.test_phase7_canonical_auth --failfast --noinput

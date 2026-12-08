@@ -41,13 +41,14 @@ def legacy_sms_mobile(value):
     return "0" + candidate[3:]
 
 
-def reject_sms_destination(value):
-    if not canonical_password_enabled() and not (
-        isinstance(value, str) and value.strip().startswith("+")
-    ):
-        return False
+def smsir_destination(value):
+    """Return a supported Iranian mobile, or an empty string. Never guess."""
     try:
-        legacy_sms_mobile(value)
+        return legacy_sms_mobile(value)
     except PhoneIdentityInputError:
-        return True
-    return False
+        return ""
+
+
+def reject_sms_destination(value):
+    # Provider admission is independent of the password-login feature flag.
+    return not bool(smsir_destination(value))

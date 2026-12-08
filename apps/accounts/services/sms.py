@@ -53,8 +53,10 @@ def normalize_mobile_number(mobile_number: str | None) -> str:
 
 
 def format_smsir_mobile(mobile_number: str | None) -> str:
-    digits = normalize_mobile_number(mobile_number)
-    if len(digits) != 11 or not digits.startswith("09"):
+    from .phone_auth import smsir_destination
+
+    digits = smsir_destination(mobile_number)
+    if not digits:
         raise SMSConfigurationError("شماره موبایل برای ارسال پیامک معتبر نیست.")
     return digits[1:]
 

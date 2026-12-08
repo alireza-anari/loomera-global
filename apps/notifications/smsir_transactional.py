@@ -8,6 +8,7 @@ from typing import Any
 import requests
 from django.conf import settings
 
+from apps.accounts.services.phone_auth import smsir_destination
 from apps.accounts.services.sms import (
     SMSConfigurationError,
     format_smsir_mobile,
@@ -217,6 +218,13 @@ def send_smsir_transactional(
     order_detail=None,
     salon=None,
 ) -> SMSIRTransactionalResult | None:
+    mobile = smsir_destination(mobile)
+    if not mobile:
+        return SMSIRTransactionalResult(
+            status="pending_setup",
+            response={"reason": "unsupported_sms_destination"},
+            error="unsupported_sms_destination",
+        )
     if not getattr(
         settings,
         "SMSIR_TRANSACTIONAL_TEMPLATES_ENABLED",
