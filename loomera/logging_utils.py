@@ -6,6 +6,10 @@ from typing import Any
 
 EMAIL_RE = re.compile(r"\b([A-Za-z0-9._%+-]+)@([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b")
 MOBILE_RE = re.compile(r"\b(09\d{9})\b")
+# Redact explicit international phone-shaped text, including supported digit
+# scripts and separators. Conservatively redact longer malformed candidates.
+INTERNATIONAL_PHONE_RE = re.compile(r"\+(?:[0-9۰-۹٠-٩])(?:[ -]*[0-9۰-۹٠-٩]){7,}")
+REDACTED_PHONE = "[REDACTED_PHONE]"
 PAYMENT_TOKEN_PATH_RE = re.compile(
     r"(/payments/(?:charge/verify|appointment/(?:verify|result|mock))/\d+/)([A-Za-z0-9_-]{16,})"
 )
@@ -33,6 +37,8 @@ def mask_email(value: str | None) -> str:
 
 def mask_mobile(value: str | None) -> str:
     text = str(value or "")
+    if INTERNATIONAL_PHONE_RE.search(text):
+        return REDACTED_PHONE
     digits = "".join(ch for ch in text if ch.isdigit())
     if len(digits) == 11 and digits.startswith("09"):
         return f"{digits[:4]}***{digits[-3:]}"
@@ -49,6 +55,7 @@ def mask_token(value: str | None) -> str:
 def sanitize_text(value: str | None) -> str:
     text = str(value or "")
     text = EMAIL_RE.sub(lambda m: mask_email(m.group(0)), text)
+    text = INTERNATIONAL_PHONE_RE.sub(REDACTED_PHONE, text)
     text = MOBILE_RE.sub(lambda m: mask_mobile(m.group(0)), text)
     text = PAYMENT_TOKEN_PATH_RE.sub(lambda m: f"{m.group(1)}<redacted>", text)
     text = QUERY_SECRET_RE.sub(lambda m: f"{m.group(1)}<redacted>", text)

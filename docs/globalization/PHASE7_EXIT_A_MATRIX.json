@@ -11,7 +11,14 @@
   "real_data_accessed": false,
   "international_auth_enabled": false,
   "numbering_allocation_validated": false,
-  "tests": "CI_REQUIRED_NOT_YET_VERIFIED",
-  "phase7_exit": "PENDING_B_AND_C",
-  "release_gate": "BLOCKED"
+  "tests": "VERIFIED_PR_AND_MAIN_ALL_FOUR_JOBS",
+  "phase7_exit": "PENDING_C_VALIDATION",
+  "release_gate": "BLOCKED",
+  "evidence": {
+    "pr": 166,
+    "head_sha": "a0da21e5f4b7adbf9b1d7447ac56f260ba3117f3",
+    "main_sha": "9d800a12d3d502912f8dcffaeab65000b9e94458",
+    "pr_ci_run": 45944284089,
+    "main_ci_run": 45945058704
+  }
 }

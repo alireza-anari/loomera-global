@@ -430,6 +430,13 @@ Global SMS/OTP providers cannot be safely introduced while account identity itse
 - OTP rate limits and masking;
 - admin/API compatibility.
 
+**Development exit evidence (packages A/B/C, Issue #165)**
+
+- Installed canonical storage and guarded reversible migration: PR #166, exact-head and main CI verified.
+- Controlled canonical password login and Iranian OTP compatibility: PR #167, exact-head and main CI verified. Default-off.
+- Package C candidate consolidates destination admission, international log redaction, role compatibility, and the remaining acceptance gates; see [PHASE7_EXIT_MATRIX.json](PHASE7_EXIT_MATRIX.json) and [PHASE7_EXIT_RUNBOOK.md](PHASE7_EXIT_RUNBOOK.md).
+- Development exit is conditional on successful exact-head and independent post-merge CI for C. Public foreign signup, SMS recovery, international provider delivery, real-data migration approval, manual E2E and operational security remain release gates. Phase 8 development can proceed after that conditional exit; production release is still BLOCKED.
+
 ## Phase 8 — Money and Currency
 
 **Goal**
